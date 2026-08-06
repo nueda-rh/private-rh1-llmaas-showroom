@@ -3,112 +3,112 @@
 [#code-asst]
 = AI-Assisted Development
 
-Now that you have your model endpoint and API key, you can proceed to your work as an AI developer. Your organization leverages OpenShift Dev Spaces for your development team to develop and collaborate all in one OpenShift cluster. And now, you have been given access to a Models as a Service endpoint to enhance your work.
+モデルのエンドポイントと API キーが取得できたので、AI 開発者としての作業に進むことができます。あなたの組織では、開発チームが単一の OpenShift クラスタ内で開発と連携を行えるよう OpenShift Dev Spaces を活用しています。そして今回、作業を強化するために Models as a Service エンドポイントへのアクセス権限が与えられました。
 
 == The impact of AI code assistants
 
-You're not just going to write code - you're going to collaborate with an **AI-powered teammate**.
+単にコードを書くだけではありません。**AI パワードのチームメイト**とコラボレーションすることになります。
 
-Modern code assistants can:
+現代のコードアシスタントには、次のような機能があります。
 
-* **Understand Full Project Context**: Assistants like Continue, GitHub Copilot, and Cursor can read across files and directories, understanding how your code fits together.
+* **プロジェクト全体のコンテキストの理解**: Continue、GitHub Copilot、Cursor などのアシスタントは、ファイルやディレクトリを横断して読み込み、コード全体がどのように組み合わさっているかを理解します。
 
-* **Edit code with Natural Language**: You can describe a change—like "add error handling here" or "convert this to async"—and AI-powered assistants can apply that change intelligently.
+* **自然言語でのコード編集**: 「ここにエラー処理を追加して」「これを async に変換して」といった変更を説明するだけで、AI アシスタントがその変更をスマートに適用します。
 
-* **Proactively Suggest Improvements**: They catch bugs, highlight inefficiencies, and recommend best-practice patterns.
+* **主体的な改善提案**: バグの検出、非効率な部分の特定、ベストプラクティスに基づくパターンの推奨を行います。
 
-* **Automate Tedious Tasks**: From generating unit tests and docstrings to scaffolding boilerplate or renaming variables across a project—they take care of the grunt work so you can focus on logic and design.
+* **退屈な作業の自動化**: 単体テストやドキュメント文字列（docstring）の生成から、ボイラープレートの作成、プロジェクト全体にわたる変数名の変更まで、定型作業を引き受けるため、ロジックや設計に集中できます。
 
-These assistants don’t just write code - with the right guardrails and knowledge in place, they can understand your project and help you build better software faster. And the best part? Most of them work seamlessly inside popular IDE's like Visual Studio Code, so you don’t need to switch tools to get started.
+これらのアシスタントは単にコードを書くだけではありません。適切なガードレールとナレッジを備えることで、プロジェクトを理解し、より優れたソフトウェアをより迅速に構築できるよう支援します。さらに素晴らしいことに、そのほとんどは Visual Studio Code のような人気のある IDE 内でシームレスに動作するため、ツールを切り替えることなくすぐに始めることができます。
 
-Let's get set up.
+セットアップを進めましょう。
 
 == Step 1: Setting up a cloud integrated developer environment (IDE) with OpenShift Dev Spaces
 
-As a developer, your environment should be fast, consistent, and ready to go for your work. That is what OpenShift Dev Spaces delivers: instant access to pre-configured, containerized workspaces — all running securely on your OpenShift cluster.
+開発者にとって、開発環境は高速で一貫性があり、すぐに作業に取りかかれる状態であるべきです。まさにそれを提供するのが OpenShift Dev Spaces です。事前設定されたコンテナ化ワークスペースに即座にアクセスでき、すべてが OpenShift クラスタ上でセキュアに動作します。
 
-You could also leverage an exposed model API endpoint in your local environment as a developer, if the model is exposed properly. However, your company has not exposed the model outside of the confines of the cluster, so you are required to work within the environment and not locally.
+モデルが適切に公開されていれば、開発者としてローカル環境から公開されたモデル API エンドポイントを活用することも可能です。しかし、あなたの会社ではモデルをクラスタの外部に公開していないため、ローカルではなく環境内（クラスタ内）で作業する必要があります。
 
-NOTE: Even though the model route information you copied from the OpenShift AI dashboard interface showed as an **External endpoint** route, there is no external route exposed in this cluster. However, the current MaaS implementation expects external route exposure so this naming is hardcoded into the dashboard. 
+注: OpenShift AI ダッシュボードのインターフェースからコピーしたモデルのルート情報には **External endpoint** と表示されていましたが、このクラスタには外部ルートは公開されていません。ただし、現在の MaaS 実装では外部ルートの公開が想定されているため、ダッシュボード上にこの名称がハードコードされています。
 
 === Access OpenShift Dev Spaces
 
-* Navigate to the OpenShift Dev Spaces application.
+* OpenShift Dev Spaces アプリケーションに移動します。
 
 image::nav-devspaces.png[]
 
-When prompted for your login credentials, repeat the same user login from previous steps.
+ログイン資格情報を求められたら、前のステップと同じユーザーログインを繰り返します。
 
-Once authenticated, you will see the OpenShift Dev Spaces central dashboard. We have prepared a workspace for you to access. This is a VSCode IDE workspace with a prepared repository already cloned in and necessary dependencies.
+認証されると、OpenShift Dev Spaces の中央ダッシュボードが表示されます。アクセス用のワークスペースがあらかじめ用意されています。これは、リポジトリがすでにクローンされ、必要な依存関係が用意された VSCode IDE ワークスペースです。
 
-When fully loaded, as indicated by a green dot by the workspace name (this could take a moment), click `Open`.
+ワークスペース名の横に緑色のドットが表示され、読み込みが完全に完了したら（少々時間がかかる場合があります）、`Open` をクリックします。
 
 image::open-workspace.png[]
 
-After a moment, you'll see the VSCode interface running in your browser. If prompted, click "Trust" when asked about the authors. We're friendly, I promise! 
+しばらくすると、ブラウザ上で動作する VSCode インターフェースが表示されます。作成者を信頼するか尋ねられた場合は、「Trust」をクリックしてください。ご安心ください、怪しいものではありません！
 
 image::trust-vscode.png[]
 
-Inside your workspace, you'll find the aforementioned cloned GitHub repository. This is where you will build and refine with some AI assistance. The only thing we need to configure now is our code extension.
+ワークスペース内には、前述のクローンされた GitHub リポジトリがあります。ここで AI のサポートを受けながら構築と改善を行っていきます。次に設定する必要があるのは、コード拡張機能だけです。
 
-Before we dive into the code, let's meet **Continue**.
+コードに取りかかる前に、**Continue** についてご紹介します。
 
 == Step 2: Add Continue, Your Coding Teammate
 
-**Continue** is an open-source AI code assistant that integrates seamlessly into VS Code. Unlike traditional code completion tools, Continue provides an interactive chat interface where you can have natural conversations about your code. You can ask Continue to perform actions like:
+**Continue** は、VS Code にシームレスに統合されるオープンソースの AI コードアシスタントです。従来のコード補完ツールとは異なり、Continue は対話型のチャットインターフェースを提供し、自分のコードについて自然な会話を行うことができます。例えば、次のようなアクションを Continue に依頼できます。
 
-**“Add logging to this function”**
+**「この関数にログ出力を追加して」**
 
-**“Generate a unit test for this file”**
+**「このファイルの単体テストを生成して」**
 
-**“Refactor this into smaller components”**
+**「これをより小さなコンポーネントにリファクタリングして」**
 
-**“Explain what this code does”**
+**「このコードが何をしているか説明して」**
 
-Continue will execute these requests directly in your editor, with full awareness of your codebase and project context.
+Continue は、コードベースとプロジェクトのコンテキストを完全に把握した上で、これらのリクエストをエディタ内で直接実行します。
 
-What makes Continue particularly powerful is its flexibility - it supports custom model endpoints, making it perfect for connecting to your private enterprise models. As an **open-source** solution, Continue gives you complete control over your AI coding workflow. 
+Continue を特に強力にしているのは、その柔軟性です。カスタムモデルのエンドポイントをサポートしているため、企業独自のプライベートモデルに接続するのに最適です。**オープンソース** のソリューションとして、Continue は AI コーディングワークフローの完全な制御を提供します。
 
-NOTE: Continue is an example of an AI-powered coding assistant for this workshop experience. You can easily imagine how this could work with any other desired code assistant extensions that allow you to customize the model used.
+注: Continue は、このワークショップ体験における AI パワードのコーディングアシスタントの一例です。使用するモデルをカスタマイズできる他の任意のコードアシスタント拡張機能でも、同様に動作することが容易に想像できるでしょう。
 
 === Install Continue
 
-Select the bottom navigation item on the left-hand side to open up the extensions marketplace.
+左側のナビゲーションパネルの最下部にある項目を選択して、拡張機能マーケットプレイスを開きます。
 
 image::nav-extensions.png[]
 
-In the search bar, search for **Continue** and click **Install**.
+検索バーで **Continue** を検索し、**Install** をクリックします。
 
 image::install-continue.png[]
 
-When prompted, trust publisher and install the extension.
+プロンプトが表示されたら、パブリッシャーを信頼して拡張機能をインストールします。
 
-You've now installed Continue - next, let's connect it to your private model.
+これで Continue のインストールが完了しました。次に、プライベートモデルに接続しましょう。
 
 == Step 3: Connect Continue to Your MaaS Model
 
-Navigate to the **Continue sidebar icon** in the left-hand side navigation panel:
+左側のナビゲーションパネルにある **Continue サイドバーアイコン** に移動します。
 
 image::nav-continue.png[]
 
-NOTE: Expand the Continue app sidebar by dragging the border over.
+注: 境界線をドラッグして、Continue アプリのサイドバーを広げてください。
 
-We will do two things in this module:
+このモジュールでは、以下の 2 つのことを行います。
 
-. Connect to our MaaS model
-. Use our model's "brain" to help us understand and deploy a fun game, and then work on an impactful Kubernetes deployment.
+. MaaS モデルに接続する
+. モデルの「頭脳」を活用して楽しいゲームを理解しデプロイした上で、影響の大きな Kubernetes デプロイメントの作業を行う
 
-In order to connect our model to the Continue code extension we must provide the extension our model's endpoint URL and API key from our MaaS application in the previous module.
+Continue コード拡張機能にモデルを接続するには、前のモジュールで取得した MaaS アプリケーションのモデルのエンドポイント URL と API キーを拡張機能に提供する必要があります。
 
-NOTE: If needed, go back to the OpenShift AI dashboard to the AI asset endpoints section to retrieve the credentials.
+注: 必要に応じて、OpenShift AI ダッシュボードの AI アセットエンドポイントセクションに戻り、資格情報を取得してください。
 
 === Enter MaaS endpoint details
 
-Click on the searchbar at the top of the VSCode window:
+VSCode ウィンドウの上部にある検索バーをクリックします。
 
 image::vscode-search.png[]
 
-Search for the configuration file of the Continue extension:
+Continue 拡張機能の設定ファイルを検索します。
 
 [source,sh,role="execute"]
 ----
@@ -117,9 +117,9 @@ Search for the configuration file of the Continue extension:
 
 image::vscode-search-config.png[]
 
-Hit `Enter`.
+`Enter` キーを押します。
 
-This will open the `config.yaml` file. Delete the file contents and replace with the following:
+これにより `config.yaml` ファイルが開きます。ファイルの内容を消去し、以下と置き換えます。
 
 [source,yaml,role="execute"]
 ----
@@ -142,27 +142,27 @@ context:
   - provider: codebase
 ----
 
-IMPORTANT: Replace the `apiBase` URL with your actual MaaS endpoint URL and `YOUR_API_KEY` with the API key from your MaaS application. Ensure you retain the `v1` at the end of the path.
+重要: `apiBase` URL を実際の MaaS エンドポイント URL に置き換え、`YOUR_API_KEY` を MaaS アプリケーションの API キーに置き換えてください。パスの末尾にある `v1` は必ず残してください。
 
-For example:
+例:
 
-* **apiBase**: `https://granite-model-maas.apps.example.com/llm/qwen3-4b-instruct/v1` (Note the `v1` at the end of the URL)
+* **apiBase**: `https://granite-model-maas.apps.example.com/llm/qwen3-4b-instruct/v1` （URL の末尾にある `v1` に注意してください）
 * **apiKey**: `your-actual-api-key-here`
 
-Reference the complete configuration documentation here: https://docs.continue.dev/reference[Continue Documentation]
+設定の詳細なドキュメントについては、こちらを参照してください: [Continue Documentation](https://docs.continue.dev/reference)
 
-When the model is properly configured, you will see the model name, `Qwen3-4B-Instruct` in the Continue chat sidebar.
+モデルが適切に設定されると、Continue チャットサイドバーにモデル名 `Qwen3-4B-Instruct` が表示されます。
 
-Go ahead - test it out and chat a bit!
+さっそく、試して少しチャットしてみましょう！
 
-NOTE: If the container restarts, which will prompt you to have to reload the VSCode workspace window, you will need to re-edit the `config.yaml` file with the model configuration details.
+注: コンテナが再起動して VSCode ワークスペースウィンドウの再読み込みを求められた場合は、`config.yaml` ファイルをモデル設定情報で再編集する必要があります。
 
 == You're Ready to Code with AI
 
-You've now:
+これで以下が完了しました。
 
-* Set up a cloud IDE
-* Installed Continue and configured it to connect to your private Granite model
-* Set up an AI assistant that can refactor, edit and explain your code!
+* クラウド IDE のセットアップ
+* Continue のインストールと、プライベート Granite モデルへの接続設定
+* コードのリファクタリング、編集、説明ができる AI アシスタントのセットアップ
 
-Next, you will use Continue to help you develop a little fun game. 
+次は、Continue を活用してちょっとした楽しいゲームの開発に取り組みます。
