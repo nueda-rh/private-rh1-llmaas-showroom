@@ -2,52 +2,50 @@
 [#model-analytics]
 = Usage Analytics and Reporting
 
-In this module, you're stepping into the role of a technical decision maker or platform stakeholder - someone responsible not just for building AI services, but for understanding and reporting on their business impact.
+このモジュールでは、AIサービスの構築だけでなく、そのビジネスへの影響を理解し報告する責任を持つ、技術的な意思決定者またはプラットフォームのステークホルダーの役割を担います。
 
-You've deployed, exposed, and consumed a model. Now it's time to ask:
+これまでにモデルのデプロイ、公開、そして利用を行ってきました。今度は次のような問いを投げかける番です：
 
-* How is it being used?
-* Who's using it the most?
-* What's the cost and what's the return?
+* どのように使用されているか？
+* 誰が最も使用しているか？
+* コストはいくらで、リターンはどれくらいか？
 
-Let's walk through how to leverage a Grafana dashboard and platform level metrics from the Prometheus observability stack to answer those questions.
+Prometheusオブザーバビリティスタックから得られるプラットフォームレベルの指標（メトリクス）とGrafanaダッシュボードを活用して、これらの問いに答える方法を見ていきましょう。
 
 == Why This Matters
 
-As AI adoption grows, visibility is critical. Organizations need to track: 
+AIの導入が進むにつれて、可視性は極めて重要になります。組織は以下を追跡する必要があります。
 
-* Model/API usage by team or model
-* Call volume over time
-* Popular endpoints
-* Cost-to-value
-* Infrastructure impact (e.g. GPU usage)
+* チームまたはモデル別のモデル/APIの利用状況
+* 時間経過に伴うコール数（呼び出し数）
+* 人気のあるエンドポイント
+* 価値に対するコスト（対費用効果）
+* インフラストラクチャへの影響（GPUの利用状況など）
 
-This insight enables:
+この洞察（インサイト）により、以下のことが可能になります。
 
-* Cost attribution (per team, per model, per environment)
-
-* Capacity planning (predict future infrastructure scaling needs)
-
-* Understanding ROI for AI workloads
+* コストの割り当て（チーム別、モデル別、環境別）
+* キャパシティプランニング（将来のインフラスケーリングのニーズ予測）
+* AIワークロードのROI（投資利益率）の把握
 
 [#analytics-overview]
 == Check Model Usage
 
-* Go to the `Grafana` application from your cluster's navigation menu:
+* クラスタのナビゲーションメニューから `Grafana` アプリケーションに移動します。
 
 image::grafana-app.png[]
 
-* Select `grafana` from the dashboard page.
+* ダッシュボードページから `grafana` を選択します。
 
 image::dashboards-grafana.png[]
 
-* Select `MaaS Token Metrics Dashboard`
+* `MaaS Token Metrics Dashboard` を選択します。
 
 image::maas-dashboard.png[]
 
-Grafana has access to view all user metrics, so you will see other users in the dashboard stats in addition to yourself (assuming other users in the cluster have used the model at this point in the workshop!).
+Grafanaはすべてのユーザー指標（メトリクス）を閲覧するアクセス権を持っています。そのため、ダッシュボードの統計情報には自分自身だけでなく他のユーザーも表示されます（ワークショップのこの時点までに、クラスタ内の他のユーザーがモデルを使用していると想定した場合）。
 
-You may filter information based on user, model (we only have one in this workshop), as well as time frame.
+ユーザー、モデル（このワークショップでは1つのみ）、および期間に基づいて情報をフィルタリングできます。
 
 image::use-grafana-db.png[]
 
@@ -55,41 +53,41 @@ image::use-grafana-db.png[]
 
 **Total Authorized Hits**
 
-This represents the total token count.
+これは総トークン数を表します。
 
 **Authorized Hits by User and Tier**
 
-Separates token count by selected user and their tier (in this case, all users are given the Premium tier)
+選択したユーザーとそのティア（階層）ごとにトークン数を分けて表示します（この場合、すべてのユーザーに Premium ティアが付与されています）。
 
 **Top 10 Users by Hits**
 
-Top users based on token usage.
+トークン使用量に基づいた上位ユーザー。
 
 **Hourly Authorized Hits by User**
 
-Token usage, in hourly increments, filtered by user.
+ユーザー別にフィルタリングされた、1時間単位のトークン使用量。
 
 **Total Authorized Hits by Tier (Time Range)**
 
-Token usage filtered by tier in a given time range.
+指定された期間において、ティア別にフィルタリングされたトークン使用量。
 
 **Top 5 Users by Cost (Based on Tier Pricing)**
 
-Top users based on cost, as determined by tier pricing.
+ティアの価格設定によって決定された、コストに基づく上位ユーザー。
 
 **Detailed Metrics Table**
 
-Dive into the details of each user in this table. 
+この表で各ユーザーの詳細を掘り下げて確認できます。 
 
 == Using the data
 
-In a dashboard like this (you can create your own based on your organization's needs), you can view the statistics of any model you have deployed in use and monitor their usage over time. 
+このようなダッシュボード（組織のニーズに基づいて独自に作成可能）では、使用中のデプロイされた任意のモデルの統計情報を表示し、時間の経過とともにその使用状況を監視できます。
 
-This helps you monitor how your AI service is actually being used by your teams.
+これにより、AIサービスがチームによって実際にどのように使用されているかを監視するのに役立ちます。
 
-Usage metrics aren't just operational, they inform:
+利用状況の指標（メトリクス）は運用上だけでなく、以下の判断材料としても役立ちます。
 
-* Future capacity planning
-* Internal billing models (chargeback)
-* Service quality assessments
-* Product direction based on user trends.
+* 将来のキャパシティプランニング
+* 社内の課金モデル（チャージバック）
+* サービス品質の評価
+* ユーザートレンドに基づいたプロダクトの方向性
