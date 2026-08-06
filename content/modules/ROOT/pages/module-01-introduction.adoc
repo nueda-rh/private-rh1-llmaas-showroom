@@ -3,44 +3,44 @@
 [#maas_introduction]
 = Introduction: The Hidden Cost of Infrastructure-as-a-Service
 
-When infrastructure is self-service with no clear guardrails in place, problems can quickly emerge:
+明確なガードレールがない状態でインフラがセルフサービス化されると、以下のような問題が急速に生じる可能性があります。
 
-- Teams struggle to correctly request and size GPU resources
-- Multiple teams may deploy identical models, duplicating effort
-- Expensive GPUs remain idle or become overloaded
-- Infrastructure costs escalate without clear accountability
-- Developers need model access, not GPU management complexity
+- チームがGPUリソースの適切なリクエストやサイジングに苦慮する
+- 複数のチームが同一のモデルをデプロイし、作業が重複する
+- 高価なGPUが使われないまま放置されるか、過負荷に陥る
+- 明確な責任の所在がないまま、インフラコストが高騰する
+- 開発者が必要としているのはモデルへのアクセスであり、GPU管理の複雑さではない
 
 [.bordershadow]
 image::iaas.png[width="50%"]
 
 == Models-as-a-Service: A Better Abstraction for AI at Scale
 
-To address these challenges as a platform engineer, you will design a centralized, reusable, and secure model-serving layer:
+プラットフォームエンジニアとしてこれらの課題に対処するため、中央集権的で再利用可能、かつセキュアなモデルサービング層を設計します。
 
-**Centralized Model Management**
+**中央集権的なモデル管理**
 
-* Platform teams deploy and maintain models with proper lifecycle management
-* Versioning, rollbacks, and testing become standardized processes
+* プラットフォームチームが適切なライフサイクル管理のもとでモデルのデプロイとメンテナンスを行う
+* バージョン管理、ロールバック、テストが標準化されたプロセスとなる
 
-**Secure API Gateway**
+**セキュアな API ゲートウェイ**
 
-* All model access goes through authenticated, rate-limited endpoints
-* Full observability and monitoring across all model interactions
+* すべてのモデルアクセスは、認証済みでレート制限の設けられたエンドポイントを経由する
+* モデルとのすべてのやり取りにおいて完全な可観測性（オブザーバビリティ）とモニタリングを実現する
 
-**Developer-Friendly Access**
+**開発者に優しいアクセス環境**
 
-* Developers consume models without managing underlying hardware
-* Teams focus on building applications, agents, and features powered by AI
+* 開発者は基盤となるハードウェアを管理することなくモデルを利用できる
+* チームは AI を活用したアプリケーション、エージェント、機能の構築に集中できる
 
-**Efficient Resource Utilization**
+**効率的なリソース活用**
 
-* GPU resources are pooled and shared across the organization
-* Eliminates waste while ensuring fair access and cost control
+* GPU リソースはプール化され、組織全体で共有される
+* 公平なアクセスとコスト管理を担保しながら、無駄を排除する
 
 [.bordershadow]
 image::maas.png[width="50%"]
 
 == Module 1 Goals: Step into the Developer role.
 
-In this first module, you will take your first step into the role of a developer. You will access your OpenShift web console and get access to your model credentials that have been set up through a Models-as-a-Service interface. 
+この最初のモジュールでは、開発者の役割としての第一歩を踏み出します。OpenShift Web コンソールにアクセスし、Models-as-a-Service インターフェースを通じてセットアップされたモデルのアクセス資格情報（クレデンシャル）を取得します。
