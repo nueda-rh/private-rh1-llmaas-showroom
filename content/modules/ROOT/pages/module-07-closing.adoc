@@ -2,19 +2,16 @@
 [#closing-summary]
 = Closing Summary
 
-Over the course of this hands-on workshop, you experienced how generative AI and agentic systems can be:
+このハンズオンワークショップを通じて、生成 AI やエージェンティックシステムがどのように運用可能であるかを体験しました。
 
-* Deployed and secured
-* Exposed as scalable services
-* Integrated into real workflows
-* Observed and monitored for impact
+* デプロイされ、セキュリティ保護される
+* スケーラブルなサービスとして公開される
+* 実際のワークフローに統合される
+* 影響や効果が観察・モニタリングされる
 
-All within an enterprise-ready OpenShift AI environment.
+これらはすべて、エンタープライズ対応の OpenShift AI 環境内で実現されます。
 
 == What's next
 
-Learn more in our `Resources` section.
-
-
-
+詳細については `Resources` セクションをご覧ください。
 
