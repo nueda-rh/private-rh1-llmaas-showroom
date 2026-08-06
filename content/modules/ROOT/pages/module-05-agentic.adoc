@@ -2,138 +2,138 @@
 [#agentic-ai]
 = System Administration with Agentic AI 
 
-In the last module, you stepped into the developer role building applications using private LLM endpoints. Now, you'll become a **site reliability engineer (SRE) or DevOps practitioner** focused on observability, diagnostics, and operational scale. 
+前のモジュールでは、プライベート LLM エンドポイントを使用してアプリケーションを構築する開発者の役割を務めました。今度は可観測性（オブザーバビリティ）、診断、運用規模のスケールに注力する **サイトリライアビリティエンジニア (SRE) または DevOps 実践者** になります。
 
-But you won't go at it alone, you'll work with agentic AI tooling to navigate your OpenShift environment in real time - just like a modern SRE team building insight-driven automation.
+しかし一人で取り組むわけではありません。インサイト重視の自動化を構築する現代の SRE チームのように、エージェンティック AI ツールを活用してリアルタイムに OpenShift 環境をナビゲートしていきます。
 
 == Why Agentic AI for Admins?
 
-Think of agentic AI as your copilot for cluster operations - ready to answer complex infrastructure questions using reasoning and real-time data.
+エージェンティック AI はクラスタ運用の副パイロット（コパイロット）と考えてください。推論とリアルタイムデータを使用して、複雑なインフラに関する質問に答える準備ができています。
 
-Instead of navigating complex dashboards, YAML, and shell scripts, you'll try something new:
+複雑なダッシュボード、YAML、シェルスクリプトを操作する代わりに、新しいアプローチを試してみましょう。
 
-* “What’s consuming the most memory in our dev cluster right now?”
+* 「現在、開発クラスタで最もメモリを消費しているものは何ですか？」
 
-* “Were there any pod crashes in the last 30 minutes?”
+* 「過去 30 分間にポッドのクラッシュはありましたか？」
 
-* “Why did that Job fail this morning?”
+* 「今朝、なぜその Job は失敗したのですか？」
 
-These natural-language prompts get translated into real queries and results. The outcome? Faster issue resolution, increased system transparency, and lower barrier to operational insights for both technical and non-technical users.
+これらの自然言語プロンプトは、実際のクエリと結果に変換されます。その成果として、問題解決の迅速化、システムの透明性の向上、そして技術者・非技術者の両方にとって運用のインサイトを得るハードルが下がることが挙げられます。
 
-That's an example of the power of agentic AI.
+これがエージェンティック AI の威力を示す一例です。
 
 == Meet Your New Toolkit
 
-In this module, we'll use a preconfigured stack that includes:
+このモジュールでは、以下を含む事前設定済みのスタックを使用します。
 
-* **https://github.com/meta-llama/llama-stack[Llama Stack]** - a flexible open-source framework developed by Meta to simplify the creation and deployment of advanced AI applications.
-** Llama Stack provides a unified API layer for inference, RAG, agents, tools, safety, evals and telemetry.
-** **Why It Matters for Enterprises**:
-*** Codifies best practices across Gen AI tools
-*** Enables reproducible, explainable, and extensible AI workflows
-*** In short, it lets you focus on value creation, not toolchain assembly.
+* **https://github.com/meta-llama/llama-stack[Llama Stack]** - 高度な AI アプリケーションの作成とデプロイを簡素化するために Meta が開発した柔軟なオープンソースフレームワーク。
+** Llama Stack は、推論、RAG、エージェント、ツール、安全性、評価、テレメトリのための統一された API 層を提供します。
+** **企業にとって重要な理由**:
+*** 生成 AI ツール全体におけるベストプラクティスを体系化
+*** 再現性、説明可能性、拡張性を備えた AI ワークフローを実現
+*** 要するに、ツールチェーンの組み立てではなく、価値の創造に集中できるようになります。
 
-IMPORTANT: You may use frameworks like LangChain or CrewAI in conjunction with Llama Stack in OpenShift AI. These tools, together, help you build agentic AI workflows with reasoning, tool use, and orchestration. Llama Stack is Red Hat's recommended, and supported, framework for standardizing and interweaving disparate pieces of an agentic system into one observable, secure stack.
+重要: OpenShift AI 内で Llama Stack と組み合わせて LangChain や CrewAI などのフレームワークを使用することもできます。これらのツールを組み合わせることで、推論、ツール利用、オーケストレーションを備えたエージェンティック AI ワークフローを構築できます。Llama Stack は、エージェンティックシステムの個別の要素を、可観測でセキュアな単一スタックへと標準化・統合するための Red Hat 推奨のサポート対象フレームワークです。
 
-* **Kubernetes MCP Server**  - allows our LLM agent to interact with our live OpenShift cluster and deployed resources.
+* **Kubernetes MCP Server** - LLM エージェントが稼働中の OpenShift クラスタおよびデプロイされたリソースとインタラクションできるようにします。
 
-* **Slack MCP Server** - allows our LLM agent to interact with a Slack workspace. We will use it to interact with a specific Slack workspace for which we have authorization configured.
+* **Slack MCP Server** - LLM エージェントが Slack ワークスペースとインタラクションできるようにします。設定された承認権限を持つ特定の Slack ワークスペースと対話するために使用します。
 
 == Tying it Back to our MaaS Model Endpoint
 
-You can connect a Llama Stack server deployment to any model endpoint(s) you desire. For our workshop, our Llama Stack server instance is configured with our Qwen model and two MCP servers. 
+Llama Stack サーバーのデプロイメントは、望む任意のモデルエンドポイントに接続できます。本ワークショップでは、Llama Stack サーバーインスタンスが Qwen モデルおよび 2 つの MCP サーバーと連携するように設定されています。
 
 == Test model + MCP server functionality in the playground
 
-* Go back to the Red Hat OpenShift AI dashboard. You cannot navigate there from your workspace or OpenShift Dev Spaces, so get back to the OpenShift web console first:
+* Red Hat OpenShift AI ダッシュボードに戻ります。ワークスペースや OpenShift Dev Spaces から直接移動することはできないため、まず OpenShift Web コンソールに戻ってください。
 
 image::nav-rhoai-2.png[]
 
-* Select `AI asset endpoints` from the navigation menu.
+* ナビゲーションメニューから `AI asset endpoints` を選択します。
 
 image::nav-aiassets.png[]
 
-* Change project back to `Workspace userx` accordingly.
+* 必要に応じて、プロジェクトを `Workspace userx` に変更します。
 
 image::aiassets-changeproject.png[]
 
-* View MCP servers
+* MCP サーバーを確認します。
 
 image::genaistudio-mcpservers.png[]
 
-* See what is available to you. Select both MCP servers and then click `Try in Playground`.
+* 利用可能な項目を確認します。両方の MCP サーバーを選択し、`Try in Playground` をクリックします。
 
 image::mcp-try-playground.png[]
 
 === Using the playground
 
-Welcome to the playground, where you can test your models, assets, and other connections in a user-friendly dashboard interface before integrating into your applications directly. 
+プレイグラウンドへようこそ。ここでは、アプリケーションに直接組み込む前に、ユーザーフレンドリーなダッシュボードインターフェースでモデル、アセット、その他の接続をテストできます。
 
-As a developer, you likely aren't using the playground as your primary way of connecting to your resources. However, it's a great way to test and validate that the model(s) you selected, the MCP servers you configured, and anything else you are integrating work together properly and as expected before you invest in further development.
+開発者として、リソースに接続するプライマリ手段としてプレイグラウンドを使用することは通常ないかもしれません。しかし本格的な開発に投資する前に、選択したモデル、設定した MCP サーバー、その他統合するものが意図した通り適切に連携動作するかをテスト・検証する素晴らしい方法となります。
 
-In the playground, you will see a chat interface. Our model is preselected along with a default system prompt. If you would like to change or adjust the system prompt or temperature, feel free to do so.
+プレイグラウンドにはチャットインターフェースが表示されます。デフォルトのシステムプロンプトとともにモデルがあらかじめ選択されています。システムプロンプトや Temperature（温度）を変更・調整したい場合は自由に設定を行ってください。
 
-NOTE: The temperature setting correlates to how creative the model is permitted to be. It is recommended to keep this setting low to ensure the model is as accurate when answering you as possible, particularly when using in conjunction with MCP servers.
+注: Temperature 設定は、モデルに許容される創造性の度合いに関係しています。特に MCP サーバーと組み合わせて使用する場合は、回答の正確性をできる限り高めるため、この設定を低く保つことをお勧めします。
 
 image::playground.png[]
 
-Before we begin chatting with the model and MCP servers, authorize the MCP servers in the playground by clicking the lock buttons:
+モデルや MCP サーバーとのチャットを開始する前に、鍵ボタンをクリックしてプレイグラウンド内で MCP サーバーを承認します。
 
 image::authorize-mcp.png[]
 
-You will see the following pop-up each time you click the lock button. Click `Close`:
+鍵ボタンをクリックするたびに以下のポップアップが表示されます。`Close` をクリックします。
 
 image::mcp-auth-close.png[]
 
-You are now setup to use the chat interface to test the model and its functionality with our MCP servers.
+これで、チャットインターフェースを使用してモデルと MCP サーバーの機能をテストする準備が整いました。
 
-NOTE: If you refresh the page or have to access the playground again, you will need to reset your settings as they will have been set back to the defaults.
+注: ページを更新したり、再度プレイグラウンドにアクセスした場合は、設定がデフォルトに戻るため再設定が必要となります。
 
 .View Tools
 
-You may view the MCP servers' available tools by clicking on the small tool icons next to the server names:
+サーバー名の隣にある小さなツールアイコンをクリックすることで、MCP サーバーの利用可能なツールを確認できます。
 
 image::view-mcp-tools.png[]
 
 == Investigate our OpenShift Resources
 
-The tool information you just viewed will give you guidance into how to interact with the model in chat to activate the tool calls correctly. You will need to utilize the right keywords so that you're engaging with the appropriate tools.
+先ほど確認したツール情報は、ツール呼び出しを正しく発生させるためにチャットでモデルとどのようにやり取りすればよいかのガイドとなります。適切なツールを稼働させるため、正しいキーワードを使用する必要があります。
 
-In the chat, enter:
+チャットに以下を入力します。
 
 [source,console,role=execute,subs=attributes+]
 ----
 List all pods in the wksp-user[x] namespace.
 ----
 
-NOTE: Replace the `x` with your user number.
+注: `x` をご自身のユーザー番号に置き換えてください。
 
-Response output will vary slightly, but you should see it correctly list out two active pods. One for the Llama Stack playground and the other for the Dev Spaces workspace.
+応答出力は若干異なる場合がありますが、アクティブな 2 つのポッドが正確に一覧表示されるはずです。1 つは Llama Stack プレイグラウンド用、もう 1 つは Dev Spaces ワークスペース用です。
 
-Let's try something else:
+別の処理も試してみましょう。
 
 [source,console,role=execute,subs=attributes+]
 ----
 Get logs for the lsd-genai-playground pod in the wksp-user[x] namespace.
 ----
 
-NOTE: You will need to again replace the `x` with your user number.
+注: ここでも `x` をご自身のユーザー番号に置き換える必要があります。
 
-Feel free to experiment further with the tools available.
+利用可能なツールをさらに自由にお試しください。
 
 === Post a Message to our Slack Workspace
 
-With our Slack MCP Server connected to Llama Stack, we can extend our agentic AI experience beyond Kubernetes and into team collaboration tools (among many other possibilities!).
+Slack MCP Server を Llama Stack に接続することで、エージェンティック AI 体験を Kubernetes の域を超えてチームコラボレーションツールへと拡張できます（その他にも多くの可能性が広がります！）。
 
-This MCP server bridges your AI agent with a Slack workspace to fetch approved data.
+この MCP サーバーは AI エージェントと Slack ワークスペースを橋渡しし、承認されたデータを取得します。
 
-**Why this matters:**
+**これが重要な理由:**
 
-* SREs and DevOps teams often work across multiple collaboration channels.
+* SRE や DevOps チームは、多くの場合複数のコラボレーションチャネルにわたって作業を行います。
 
-* By giving your AI visibility into Slack, you can use natural language to check team communication spaces without switching tools.
+* AI に Slack へのアクセス権を与えることで、ツールを切り替えることなく自然言語でチームのコミュニケーションスペースを確認できます。
 
-* This is a safe, read-only example — no messages are read or posted in this activity.
+* これは安全な読み取り専用の例です — このアクティビティでメッセージが読み取られたり投稿されたりすることはありません。
 
 ==== In the LlamaStack Playground chat interface, type:
 
@@ -142,7 +142,7 @@ This MCP server bridges your AI agent with a Slack workspace to fetch approved d
 List all Slack channels in our Slack workspace.
 ----
 
-Now, let's post a message to our Slack workspace:
+次に、Slack ワークスペースにメッセージを投稿してみましょう。
 
 [source,console,role=execute,subs=attributes+]
 ----
@@ -151,9 +151,9 @@ Post a message to the #rh1-2026 channel: "Hi from <insert name>".
 
 ==== Send logs to Slack
 
-Now, let's try out a very real use case for this! It may not be done through a chat UI like this, but it's a good example of how you can use agentic AI to help you with your work. In a production environment, you would likely use a more robust automation to send logs or other information from your OpenShift cluster to Slack.
+それでは、極めて実践的なユースケースを試してみましょう！このようなチャット UI 経由で直接行わない場合もありますが、作業支援にエージェンティック AI をどのように活用できるかを示す優れた例となります。本番環境では、OpenShift クラスタから Slack にログやその他の情報を送信するために、より堅牢な自動化を使用することになるでしょう。
 
-Let's send the logs for the lsd-genai-playground pod to the #rh1-2026 channel.
+lsd-genai-playground ポッドのログを #rh1-2026 チャネルに送信してみましょう。
 
 [source,console,role=execute,subs=attributes+]
 ----
@@ -162,11 +162,11 @@ Post the logs for the lsd-genai-playground pod in the wksp-user[x] namespace to 
 
 == Summary: What You Did
 
-In this module, you:
+このモジュールでは、以下を行いました。
 
-* Integrated your own LLM with a tool-using agent.
-* Explored OpenShift resources with natural language
-* Interacted with a Slack workspace using natural language
-* Added AI guardrails with input/output shields.
+* 独自の LLM をツール利用型エージェントと統合した
+* 自然言語を使って OpenShift リソースを調査した
+* 自然言語を使って Slack ワークスペースとインタラクションを行った
+* 入出力シールドによる AI ガードレールを追加した
 
-You just used AI to reduce operational complexity and speed up workflows! 
+AI を活用して運用の複雑さを軽減し、ワークフローを高速化することに成功しました！
