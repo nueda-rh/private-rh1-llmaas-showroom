@@ -3,92 +3,92 @@
 [#model-deployment]
 = Introduction to your environment
 
-Our first step is to get accustomed to our environment and its components. 
+最初のステップとして、環境とそのコンポーネントに慣れましょう。
 
-Our home base will be our OpenShift cluster web console:
+ホームベースとなるのは、OpenShift クラスタの Web コンソールです。
 
-// NOTE: If you are accessing these instructions through our Red Hat Demo Platform workshop, the information below will render properly with unique values. If you are accessing the instructions separately for your own cluster, from the GitHub repository, you will instead see placeholder values.
+// 注: Red Hat Demo Platform ワークショップを通じてこの手順にアクセスしている場合、以下の情報は固有の値で正しくレンダリングされます。GitHub リポジトリからご自身のクラスタ用に個別にアクセスしている場合は、代わりにプレースホルダーの値が表示されます。
 
 **Console URL**: https://console-openshift-console.{openshift_cluster_ingress_domain}/[https://console-openshift-console.{openshift_cluster_ingress_domain}/,window=_blank].
 
-**Login Credentials**:
+**ログイン資格情報**:
 
 . **User**: {user}
 . **Password**: {password}
 
-From here, we will navigate to and between the following environments throughout our workshop:
+ここから、ワークショップ全体を通して以下の環境へ移動したり、環境間を行き来したりします。
 
 * **Cluster Argo CD**
-** We may use this app to view our GitOps application deployments. This may be useful if you need to check the health of any of our apps.
+** このアプリを使用して、GitOps アプリケーションのデプロイ状況を確認します。アプリの正常性（ヘルス）を確認する必要がある場合に役立ちます。
 * **Grafana**
-** A dashboard interface that will show us model usage metrics.
+** モデルの使用指標（メトリクス）を表示するダッシュボードインターフェースです。
 * **Red Hat OpenShift AI**
-** Where we will view and manage our model deployments and other MLOps/LLMOps tasks and agentic resources.
+** モデルのデプロイメントや、その他の MLOps/LLMOps タスク、およびエージェントリソースの表示と管理を行う場所です。
 * **Red Hat OpenShift Dev Spaces**
-** Where we will go into our developer persona and leverage our model as a service setup for coding tasks.
+** 開発者のペルソナになりきり、コーディングタスクのために Models-as-a-Service のセットアップを活用する場所です。
 
-You may find and go to these applications via our navigation button in the web console:
+Web コンソールのナビゲーションボタンから、これらのアプリケーションを見つけてアクセスできます。
 
 image::apps-menu.png[]
 
-Now that you know how to get around, your adventure begins!
+これで環境の操作方法がわかりました。いよいよ冒険の始まりです！
 
 == View model deployment
 
-OpenShift AI provides a web-based dashboard interface to deploy and manage models with ease, at scale and in conjunction with other critical AI assets like MCP servers or evaluation tooling.
+OpenShift AI は、MCP サーバーや評価ツールなどの他の重要な AI アセットと連携し、大規模かつ簡単にモデルをデプロイ・管理できる Web ベースのダッシュボードインターフェースを提供します。
 
-Let's get connected.
+さっそく接続してみましょう。
 
-**Open the OpenShift AI Dashboard**
+**OpenShift AI ダッシュボードを開く**
 
-Click the navigation button and select **Red Hat OpenShift AI** from the drop-down menu.
+ナビゲーションボタンをクリックし、ドロップダウンメニューから **Red Hat OpenShift AI** を選択します。
 
 image::nav-rhoai.png[]
 
-If prompted, login again with your user credentials to the OpenShift AI dashboard.
+プロンプトが表示されたら、ユーザーの資格情報を使用して OpenShift AI ダッシュボードに再度ログインします。
 
-Once authenticated you will see the following home page:
+認証されると、以下のホームページが表示されます。
 
 image::rhoai-dashboard.png[]
 
-Now, go to the `Gen AI Studio` section of the dashboard and select `AI asset endpoints`.
+次に、ダッシュボードの `Gen AI Studio` セクションに移動し、`AI asset endpoints` を選択します。
 
 image::nav-genaistudio.png[]
 
-In the AI asset endpoints page, change the project from `grafana` to `Workspace userx` with `x` equal to your assigned user number.
+AI アセットエンドポイント (AI asset endpoints) のページで、プロジェクトを `grafana` から `Workspace userx` （`x` は割り当てられたユーザー番号）に変更します。
 
 image::genaistudio-changeproject.png[]
 
-Now you may view your available asset endpoints.
+これで、利用可能なアセットエンドポイントを確認できます。
 
-You will not see any available models under the `Models` tab. Why? Because you do not have a model deployed in this project (project = namespace).
+`Models` タブの下には利用可能なモデルが表示されていません。なぜでしょうか？それは、このプロジェクト（プロジェクト＝ネームスペース）にデプロイされたモデルがないからです。
 
-We do, however, have a model deployed in a separate namespace managed by our cluster admin. This admin has set up a `Models as a Service` architecture for our organization with a central model they have deployed and now manage that is available for use by remote teams across the organization. 
+しかし、クラスタ管理者が管理する別のネームスペースにはモデルがデプロイされています。この管理者は、組織全体のリモートチームが利用できるように中央集権型のモデルをデプロイし、組織向けの `Models as a Service` アーキテクチャをセットアップして管理しています。 
 
-We will not be able to manage the model deployment with our simple user privileges, but we can access its endpoint information via the `Models as a service` tab. 
+私たちの一般ユーザー権限ではモデルのデプロイメントを管理することはできませんが、`Models as a service` タブからそのエンドポイント情報にアクセスすることは可能です。 
 
 image::maas-tab.png[]
 
-Select the tab. You will see your admin has deployed one model for you to use: `qwen-4b-instruct`
+タブを選択します。管理者が利用可能にした1つのモデル、`qwen-4b-instruct` がデプロイされていることがわかります。
 
 image::maas-model.png[]
 
-// Test model in playground
+// プレイグラウンドでのモデルテスト
 
-We need the endpoint for the next section. Select `View` under the `External endpoint` column:
+次のセクションのためにエンドポイントが必要です。`External endpoint` 列の下にある `View` を選択します。
 
 image::view-endpoint.png[]
 
-Copy the MaaS route into a separate note file on your computer for safekeeping.
+後で使えるように、MaaS のルート (route) をパソコンの別のノートファイルにコピーしておきます。
 
 image::copy-route.png[]
 
-Now, click `Generate API token`.
+次に、`Generate API token` をクリックします。
 
 image::generate-token.png[]
 
-Copy this value along with your route endpoint.
+この値をルートエンドポイントと一緒にコピーします。
 
 image::copy-token.png[]
 
-Now that we have our model connection details, we can proceed to our development environment to leverage the model. 
+モデルの接続情報が取得できたので、開発環境に進んでこのモデルを活用することができます。
