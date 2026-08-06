@@ -3,68 +3,68 @@
 [#code-game]
 = Game Time
 
-Now that your AI assistant is wired up, it's time to get your hands dirty - by building a simple game using Continue's help. In this module, you're not solving a business-critical problem… yet! You're exploring, experimenting, and building confidence with AI-assisted coding through something fun: a simple game.
+AI アシスタントの連携が完了したので、実際に手を動かしてみましょう。Continue の力を借りて簡単なゲームを構築します。このモジュールでは、ビジネス上重要な課題を解決するわけではありません…（まだ！）。シンプルなゲームという楽しい作業を通して、探求と実験を行い、AI 支援コーディングへの自信を深めていきます。
 
 == Choose a Game to Build
 
-Pick **one** of the following lightweight game projects, available in both Python and Bash:
+Python と Bash の両方で利用可能な以下の軽量ゲームプロジェクトから **1 つ** を選択します。
 
-. **Rock Paper Scissors**: Play rock, paper, scissors against the computer!
-. **Word Scramble**: The program scrambles a word and the user has to guess what it is.
-. **Simple Quiz Game**: The program asks a few trivia questions and then gives a final score.
+. **Rock Paper Scissors**: コンピュータとじゃんけんで対戦します！
+. **Word Scramble**: プログラムが単語を並べ替え、ユーザーが元の単語を当てます。
+. **Simple Quiz Game**: プログラムがいくつかのトリビア問題を出題し、最後に最終スコアを表示します。
 
-You only need to pick one - but feel free to try more if you have time.
+選択するのは 1 つだけで構いませんが、時間があればぜひ他のゲームにも挑戦してみてください。
 
 == Open Your Starter File
 
-From the file explorer, navigate to the `game_starters` directory:
+ファイルエクスプローラーから `game_starters` ディレクトリに移動します。
 
 image::game-starters.png[width="50%"]
 
-Open the game file of your preference, in the language of your choice.
+お好みの言語で、作成したいゲームのファイルを開きます。
 
-The game files contain commented out instructions on how to proceed to create the game using the Continue chat interface. Read carefully! 
+ゲームファイルには、Continue チャットインターフェースを使用してゲームを作成する手順がコメントアウトされて記述されています。よく読んで進めましょう！
 
-IMPORTANT: Ensure any text that does not contribute to the game code stays as a comment. The first section of each file explains how to get started to create the first draft of your code.
+重要: ゲームのコードとして機能しないテキストは、必ずコメントのままにしてください。各ファイルの最初のセクションに、コードの初案を作成するための開始方法が説明されています。
 
 == Use Continue to Build and Enhance
 
-Once you have opened the file you wish to work on, click the `Continue` extension tab again on the left-hand side of the VS Code window. You may toggle between the file `Explorer` and `Continue` tabs as you need.
+作業したいファイルを開いたら、VS Code ウィンドウの左側にある `Continue` 拡張機能タブを再度クリックします。必要に応じてファイル `Explorer`（エクスプローラー）タブと `Continue` タブを切り替えることができます。
 
 image::toggle-sidebar.png[]
 
 === How to Use Continue
 
-You may use the chat interface function to ask any questions about your code. To interact directly with the code itself, you will need to `highlight` and `right-click` on whatever parts of the code you'd like to work on. When you right-click, you will then click on `Continue` in the pop-up menu:
+チャットインターフェース機能を使用して、コードに関する質問をすることができます。コード自体を直接操作するには、作業したいコードの該当部分を `ハイライト（選択）` して `右クリック` する必要があります。右クリックしたら、ポップアップメニュー内の `Continue` をクリックします。
 
 image::continue-popup.png[width="50%"]
 
-Here is a short description of each of the Continue options so that you will understand how to use them properly:
+Continue の各オプションを適切に使用できるよう、以下に簡単な説明を記します。
 
-**Add to Chat** - Shares the selected code with Continue's chat interface so you can ask questions about a particular section or recommendations for how to modify a specific piece of code.
+**Add to Chat** - 選択したコードを Continue のチャットインターフェースに共有します。特定のセクションについて質問したり、特定箇所のコード修正方法に関する提案を受けたりできます。
 
-**Add to Edit** - Opens a new Edit-mode chat interface where you can describe how you want the selected code modified (e.g., "make this function async" or "add error handling")
+**Add to Edit** - 編集モード（Edit-mode）の新しいチャットインターフェースを開きます。選択したコードをどのように変更したいかを指示できます（例: 「この関数を async にして」「エラー処理を追加して」など）。
 
 == Run (and Play) Your Game
 
-Once complete, save your file(s) that you wish to test.
+完了したら、テストしたいファイルを保存します。
 
-We will use the Terminal capability within VSCode to test our applications. To open a terminal session navigate to `Terminal` -> `New Terminal` from the hamburger menu in the navigation bar of the VSCode app. Or you may press kbd:[CTRL] + kbd:[`].
+アプリケーションのテストには VSCode 内のターミナル機能を使用します。ターミナルセッションを開くには、VSCode アプリのナビゲーションバーにあるハンバーガーメニューから `Terminal` -> `New Terminal` を選択します。または kbd:[CTRL] + kbd:[`] を押します。
 
-Navigate to the file's folder:
+ファイルのフォルダーに移動します。
 
-Example [substitute the correct path to your file]
+例 [ご自身のファイルの正しいパスに置き換えてください]
 
 [source,console]
 ----
 cd /home/dev/rhone_code/game_templates/rock_paper_scissors/
 ----
 
-Follow the instructions for the right code language:
+該当するプログラミング言語の手順に従ってください。
 
 === Python (.py)
 
-Run the following command (substitute your filename):
+以下のコマンドを実行します（ファイル名を置き換えてください）。
 
 [source,console]
 ----
@@ -73,14 +73,14 @@ python your_filename.py
 
 === Bash (.sh)
 
-Make the file executable (you only need to do this once). Substitute your filename:
+ファイルを実行可能にします（この操作は一度だけ必要です）。ファイル名を置き換えてください。
 
 [source,console]
 ----
 chmod +x your_filename.sh
 ----
 
-Run the following command (substitute your filename):
+以下のコマンドを実行します（ファイル名を置き換えてください）。
 
 [source,console]
 ----
@@ -89,36 +89,33 @@ Run the following command (substitute your filename):
 
 === Troubleshooting
 
-**If you see a "command not found" or "permission denied" error**:
+**「command not found」や「permission denied」エラーが表示される場合**:
 
-* Double-check the file name is spelled correctly
+* ファイル名のスペルが正しいか再確認する
 
-* Make sure you’re in the correct directory (ls to list files)
+* 正しいディレクトリにいるか確認する（ファイルを一覧表示するには `ls` を使用）
 
-* For .sh files, try `bash yourfile.sh` if `./yourfile.sh` doesn't work.
+* .sh ファイルの場合、`./yourfile.sh` でうまく動かなければ `bash yourfile.sh` を試す
 
-**Other error or application isn't working as expected**:
+**その他のエラーが発生する、またはアプリケーションが期待通りに動作しない場合**:
 
-* Use your code assistant to help you debug!
+* コードアシスタントを使ってデバッグを依頼する！
 
-* Feed the errors or explain any issues in the chat and have the AI help you correct your code (highlight and add entire script to `Chat` or `Edit` to have the model evaluate and fix any errors.
+* エラー内容をチャットに入力するか問題を説明し、AI にコードの修正をサポートさせる（スクリプト全体をハイライトして `Chat` または `Edit` に追加し、モデルにエラーの評価と修正を行わせる）。
 
 == Stuck? Peek at a Solution
 
-Solutions are available here:
+解答例はこちらに用意されています。
 
 [source,console]
 ----
 ~/llama-stack-on-ocp/fun-and-games/game_solutions/
 ----
 
-Use the execution instructions in the above sections to run the code for any of the provided game programs!
+上記のセクションにある実行手順に従って、提供されているゲームプログラムのコードを実行してみましょう！
 
 == Taking the Next Step
 
-You've now used Continue in a real, yet low-pressure, context - scaffolding, editing, testing and debugging a working application!
+プレッシャーの少ない実践的な環境で Continue を使い、動作するアプリケーションのスキャフォールディング（骨組み作成）、編集、テスト、デバッグを行いました！
 
-In the next activity, we'll set up an agentic system in our Red Hat AI cluster.
-
-
-
+次のアクティビティでは、Red Hat AI クラスタ内にエージェントシステムをセットアップします。
